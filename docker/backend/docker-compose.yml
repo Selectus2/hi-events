@@ -1,0 +1,28 @@
+services:
+  hi-events-backend:
+    build:
+      context: ./../../backend
+      dockerfile: Dockerfile
+    container_name: hi-events-backend
+    ports:
+      - "8124:3000"
+    environment:
+      RAILS_ENV: "production"
+      RAILS_LOG_TO_STDOUT: "true"
+      RAILS_SERVE_STATIC_FILES: "true"
+      SECRET_KEY_BASE: ""
+      DB_HOST: ""
+      DB_PORT: "5432"
+      DB_NAME: ""
+      DB_USERNAME: ""
+      DB_PASSWORD: ""
+      REDIS_URL: ""
+      STRIPE_PUBLIC_KEY: ""
+      STRIPE_SECRET_KEY: ""
+      STRIPE_WEBHOOK_SECRET: ""
+      MAIL_SMTP_HOST: "sandbox.smtp.mailtrap.io"
+      MAIL_SMTP_PORT: "2525"
+      MAIL_SMTP_USERNAME: ""
+      MAIL_SMTP_PASSWORD: ""
+      MAIL_FROM_ADDRESS: ""
+      APP_FRONTEND_URL: ""

@@ -1,0 +1,74 @@
+# Stage 1: Build frontend assets
+FROM node:alpine AS node-frontend
+
+WORKDIR /app/frontend
+
+RUN apk add --no-cache yarn
+
+COPY ./frontend/package.json ./frontend/yarn.lock ./
+COPY ./frontend .
+
+RUN yarn install && yarn build
+
+# Stage 2: Build Rails gems (separate stage to keep final image lean)
+FROM ruby:3.4.3-alpine AS rails-build
+
+RUN apk add --no-cache build-base postgresql-dev yaml-dev git
+
+WORKDIR /rails
+
+COPY ./backend/Gemfile ./backend/Gemfile.lock ./
+
+ENV BUNDLE_DEPLOYMENT="1" \
+    BUNDLE_PATH="/usr/local/bundle" \
+    BUNDLE_WITHOUT="development:test"
+
+RUN bundle install \
+    && rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache
+
+COPY ./backend .
+
+RUN bundle exec bootsnap precompile --gemfile app/ lib/ 2>/dev/null || true
+
+# Stage 3: Final runtime image
+FROM ruby:3.4.3-alpine
+
+RUN apk add --no-cache \
+    nodejs yarn \
+    nginx \
+    supervisor \
+    postgresql-client \
+    tzdata \
+    bash \
+    curl
+
+ENV BUNDLE_DEPLOYMENT="1" \
+    BUNDLE_PATH="/usr/local/bundle" \
+    BUNDLE_WITHOUT="development:test" \
+    RAILS_ENV="production" \
+    RAILS_LOG_TO_STDOUT="true" \
+    RAILS_SERVE_STATIC_FILES="true"
+
+# Copy built gems and Rails app
+COPY --from=rails-build "${BUNDLE_PATH}" "${BUNDLE_PATH}"
+COPY --from=rails-build /rails /rails
+
+# Copy built frontend
+COPY --from=node-frontend /app/frontend /app/frontend
+
+# Create rails user for security
+RUN addgroup -S rails && adduser -S rails -G rails \
+    && mkdir -p /rails/storage /rails/tmp/pids /rails/log \
+    && chown -R rails:rails /rails
+
+# Docker configs
+COPY ./docker/all-in-one/nginx/nginx.conf /etc/nginx/nginx.conf
+COPY ./docker/all-in-one/supervisor/supervisord.conf /etc/supervisord.conf
+COPY ./docker/all-in-one/scripts/startup.sh /startup.sh
+RUN chmod +x /startup.sh
+
+EXPOSE 80
+
+WORKDIR /rails
+
+CMD ["/startup.sh"]

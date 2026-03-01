@@ -1,0 +1,8 @@
+:concurrency: 5
+:queues:
+  - [critical, 6]
+  - [mailers, 5]
+  - [webhooks, 4]
+  - [statistics, 3]
+  - [exports, 2]
+  - [default, 1]

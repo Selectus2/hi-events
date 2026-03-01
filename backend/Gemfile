@@ -1,0 +1,93 @@
+# frozen_string_literal: true
+
+source "https://rubygems.org"
+
+ruby "3.4.3"
+
+# --- Core ---
+gem "rails", "~> 7.2"
+gem "pg",    "~> 1.5"
+gem "puma",  "~> 6.4"
+
+# --- Auth ---
+gem "devise",     "~> 4.9"
+gem "devise-jwt", "~> 0.11"
+
+# --- Authorization ---
+gem "cancancan", "~> 3.5"
+
+# --- Multi-tenancy ---
+gem "acts_as_tenant", "~> 0.6"
+
+# --- Soft Deletes ---
+gem "discard", "~> 1.4"
+
+# --- Serialization ---
+gem "jsonapi-serializer", "~> 2.2"
+
+# --- Payments ---
+gem "stripe", "~> 12.0"
+
+# --- File Storage ---
+gem "aws-sdk-s3", "~> 1.160", require: false
+
+# --- Email Styling ---
+gem "premailer-rails", "~> 1.11"
+
+# --- PDF ---
+gem "prawn",       "~> 2.5"
+gem "prawn-table", "~> 0.2"
+
+# --- Excel Export ---
+gem "caxlsx", "~> 4.1"
+
+# --- HTTP Client (outgoing webhooks) ---
+gem "faraday", "~> 2.9"
+
+# --- Validation ---
+gem "dry-validation", "~> 1.10"
+
+# --- Money ---
+gem "money-rails", "~> 1.15"
+
+# --- Error Tracking ---
+gem "sentry-ruby",  "~> 5.20"
+gem "sentry-rails", "~> 5.20"
+
+# --- Environment ---
+gem "dotenv-rails", "~> 3.1"
+
+# --- Rate Limiting ---
+gem "rack-attack", "~> 6.7"
+
+# --- CORS ---
+gem "rack-cors", "~> 2.0"
+
+# --- Background Jobs ---
+gem "sidekiq",      "~> 7.3"
+gem "sidekiq-cron", "~> 1.12"
+
+# --- Redis (required by Sidekiq + devise-jwt revocation) ---
+gem "redis", "~> 5.0"
+
+# --- Bootsnap ---
+gem "bootsnap", ">= 1.4.4", require: false
+
+# Windows timezone data
+gem "tzinfo-data", platforms: %i[windows jruby]
+
+group :development, :test do
+  gem "rspec-rails",                    "~> 7.0"
+  gem "factory_bot_rails",              "~> 6.4"
+  gem "faker",                          "~> 3.3"
+  gem "shoulda-matchers",               "~> 6.2"
+  gem "database_cleaner-active_record", "~> 2.2"
+end
+
+group :development do
+  gem "rubocop",       "~> 1.65", require: false
+  gem "rubocop-rails", "~> 2.25", require: false
+  gem "rubocop-rspec", "~> 3.0",  require: false
+  gem "annotate",      "~> 3.2"
+  gem "bullet",        "~> 7.2"
+end

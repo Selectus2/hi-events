@@ -1,0 +1,13 @@
+#!/bin/bash
+
+set -e
+
+# If DATABASE_URL is set, create the database and run migrations
+if [ -n "$DATABASE_URL" ]; then
+  bundle exec rails db:create db:migrate
+fi
+
+# Remove a potentially pre-existing server.pid for Rails
+rm -f /rails/tmp/pids/server.pid
+
+exec "$@"

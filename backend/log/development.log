@@ -1,0 +1,9 @@
+Initializing the Sentry background worker with 4 threads
+[Sessions] Sessions won't be captured without a valid release
+[Sentry::SessionFlusher] thread killed
+Shutting down background worker
+Initializing the Sentry background worker with 4 threads
+[Sessions] Sessions won't be captured without a valid release
+  [1m[35m (300.6ms)[0m  [1m[35mCREATE DATABASE "hi_events_development" ENCODING = 'unicode'[0m
+[Sentry::SessionFlusher] thread killed
+Shutting down background worker
